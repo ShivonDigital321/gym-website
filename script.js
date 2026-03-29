@@ -28,74 +28,8 @@ if (hamburger) {
     });
 }
 
-// Hero Canvas Image Sequence Player
-const canvas = document.getElementById('hero-canvas');
-if (canvas) {
-    const ctx = canvas.getContext('2d');
+// Hero Section Video is handled natively by HTML5 video tag
 
-    // Set canvas dimensions
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    // The frames are named ezgif-frame-001.png through ezgif-frame-169.png
-    const frameCount = 169;
-    const images = [];
-    const imagePath = (index) => {
-        // format to 3 digits
-        const idx = index.toString().padStart(3, '0');
-        return `./hero_frames/ezgif-frame-${idx}.png`;
-    };
-
-    // Preload images
-    let loadedImages = 0;
-    for (let i = 1; i <= frameCount; i++) {
-        const img = new Image();
-        img.src = imagePath(i);
-        img.onload = () => {
-            loadedImages++;
-            // Draw first frame immediately when it loads
-            if (loadedImages === 1 && i === 1) {
-                drawFrame(img);
-            }
-        };
-        images.push(img);
-    }
-
-    let currentFrameIndex = 0;
-    let fps = 24;
-    let lastTime = 0;
-
-    function drawFrame(img) {
-        if (!img || !img.complete || img.naturalWidth === 0) return;
-
-        // Cover aspect ratio
-        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
-        const x = (canvas.width / 2) - (img.width / 2) * scale;
-        const y = (canvas.height / 2) - (img.height / 2) * scale;
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
-    }
-
-    function renderSequence(time) {
-        if (loadedImages > 0) {
-            if (time - lastTime > 1000 / fps) {
-                // Next frame
-                currentFrameIndex = (currentFrameIndex + 1) % frameCount;
-                drawFrame(images[currentFrameIndex]);
-                lastTime = time;
-            }
-        }
-        requestAnimationFrame(renderSequence);
-    }
-
-    // Start playback
-    requestAnimationFrame(renderSequence);
-}
 
 // Form Submission (Prevent Default for demo)
 const contactForm = document.querySelector('.contact-form');
